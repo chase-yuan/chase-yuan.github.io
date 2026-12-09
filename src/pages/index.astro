@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const tags = ['全部', ...Array.from(new Set(allPosts.map((p) => p.data.tag)))];
+
+function fmtDate(d: Date) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}.${m}.${day}`;
+}
+---
+<BaseLayout title="chase-yuan — 个人思考与长期笔记" active="home">
+  <main>
+    <section class="hero">
+      <div class="kicker">ESSAYS · ARCHIVE · EST. 2026</div>
+      <h1>在喧嚣的世界里，<br />写下经得起时间检验的笔记。</h1>
+      <p>
+        这里是 chase-yuan 的公开思考录。记录长期投资、AI 工具实战、英文原版书精读与个人成长的真实体会。不追热点，只沉淀能陪自己走过七年的判断，也期待借文字结识同频的朋友。
+      </p>
+    </section>
+
+    <div class="filter-bar" role="tablist" aria-label="文章分类筛选">
+      {tags.map((tag, idx) => (
+        <button
+          type="button"
+          class={`filter-pill ${idx === 0 ? 'active' : ''}`}
+          data-filter={tag}
+        >
+          {tag}
+        </button>
+      ))}
+    </div>
+
+    <section id="post-list">
+      {allPosts.map((post) => (
+        <a class="post-row" href={`/posts/${post.id}`} data-tag={post.data.tag}>
+          <div class="post-meta">
+            <span class="post-date">{fmtDate(post.data.date)}</span>
+            <span class="post-tag">{post.data.tag}</span>
+          </div>
+          <div class="post-main">
+            <h2>{post.data.title}</h2>
+            {post.data.subtitle && <p class="post-sub">{post.data.subtitle}</p>}
+            {post.data.excerpt && <p class="post-excerpt">{post.data.excerpt}</p>}
+          </div>
+        </a>
+      ))}
+    </section>
+  </main>
+
+  <script is:inline>
+    const pills = document.querySelectorAll('.filter-pill');
+    const rows = document.querySelectorAll('#post-list .post-row');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        const target = pill.getAttribute('data-filter');
+        rows.forEach((row) => {
+          const match = target === '全部' || row.getAttribute('data-tag') === target;
+          row.style.display = match ? 'grid' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

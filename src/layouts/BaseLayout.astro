@@ -1,0 +1,170 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: 'home' | 'archive' | 'about';
+}
+
+const {
+  title,
+  description = 'chase-yuan — 长期投资、AI 实践、原版书精读与清晰思考。',
+  active = 'home',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="alternate" type="application/rss+xml" title="chase-yuan RSS" href="/rss.xml" />
+  <script is:inline>
+    (function() {
+      var saved = localStorage.getItem('blog-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <a class="brand" href="/">
+        <span class="seal">袁</span>
+        <span class="brand-name">chase-yuan</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/" class={active === 'home' ? 'active' : ''}>文章</a>
+        <a href="/archive" class={active === 'archive' ? 'active' : ''}>归档</a>
+        <a href="/about" class={active === 'about' ? 'active' : ''}>关于与联系</a>
+        <span class="nav-actions">
+          <button type="button" class="icon-btn" id="open-search" aria-label="搜索文章">搜索</button>
+          <button type="button" class="icon-btn" id="toggle-theme" aria-label="切换明暗主题">昼夜</button>
+        </span>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div>© {new Date().getFullYear()} chase-yuan · 以文字交朋友</div>
+      <div class="footer-links">
+        <a href="/rss.xml">RSS</a>
+        <a href="https://github.com/chase-yuan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/about#contact">微信: lifeaka7</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-backdrop" id="search-backdrop" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-modal">
+      <div class="search-input-wrap">
+        <input class="search-input" id="search-input" type="text" placeholder="输入关键词搜索标题、标签或正文..." autocomplete="off" />
+        <button type="button" class="search-esc" id="close-search">ESC</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <div class="search-empty">输入关键词即可实时检索全站文章</div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    // Theme toggle
+    const themeBtn = document.getElementById('toggle-theme');
+    themeBtn?.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('blog-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('blog-theme', 'dark');
+      }
+    });
+
+    // Copy WeChat helper
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-copy-wechat]');
+      if (!btn) return;
+      const wx = btn.getAttribute('data-copy-wechat') || 'lifeaka7';
+      navigator.clipboard?.writeText(wx).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '已复制微信号: ' + wx;
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    });
+
+    // Search modal
+    const backdrop = document.getElementById('search-backdrop');
+    const openBtn = document.getElementById('open-search');
+    const closeBtn = document.getElementById('close-search');
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+    let indexCache = null;
+
+    async function ensureIndex() {
+      if (indexCache) return indexCache;
+      try {
+        const res = await fetch('/search-index.json');
+        indexCache = await res.json();
+      } catch {
+        indexCache = [];
+      }
+      return indexCache;
+    }
+
+    function openSearch() {
+      backdrop?.classList.add('open');
+      input?.focus();
+      ensureIndex();
+    }
+
+    function closeSearch() {
+      backdrop?.classList.remove('open');
+    }
+
+    openBtn?.addEventListener('click', openSearch);
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop?.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        backdrop?.classList.contains('open') ? closeSearch() : openSearch();
+      } else if (e.key === 'Escape' && backdrop?.classList.contains('open')) {
+        closeSearch();
+      }
+    });
+
+    input?.addEventListener('input', async () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) {
+        resultsEl.innerHTML = '<div class="search-empty">输入关键词即可实时检索全站文章</div>';
+        return;
+      }
+      const items = await ensureIndex();
+      const hits = items.filter((item) =>
+        (item.title + ' ' + item.subtitle + ' ' + item.tag + ' ' + item.body).toLowerCase().includes(q)
+      );
+      if (!hits.length) {
+        resultsEl.innerHTML = '<div class="search-empty">未找到匹配的文章</div>';
+        return;
+      }
+      resultsEl.innerHTML = hits.map((h) => `
+        <a class="search-item" href="/posts/${h.id}">
+          <div class="search-item-meta">${h.date} · ${h.tag}</div>
+          <div class="search-item-title">${h.title}</div>
+          <div class="search-item-excerpt">${h.excerpt || h.subtitle || ''}</div>
+        </a>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

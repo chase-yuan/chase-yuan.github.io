@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+  return posts.map((post, idx) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      prev: posts[idx + 1] ?? null,
+      next: posts[idx - 1] ?? null,
+    },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+function fmtDate(d: Date) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}.${m}.${day}`;
+}
+
+const words = (post.body ?? '').replace(/\s+/g, '').length;
+const readMin = Math.max(1, Math.round(words / 350));
+---
+<BaseLayout title={`${post.data.title} — chase-yuan`} description={post.data.excerpt ?? post.data.subtitle} active="home">
+  <a class="back-link" href="/">← 返回全部文章</a>
+
+  <div class="article-layout">
+    <article>
+      <header class="article-header">
+        <div class="kicker">{fmtDate(post.data.date)} · {post.data.tag} · 约 {readMin} 分钟阅读</div>
+        <h1>{post.data.title}</h1>
+        {post.data.subtitle && <p class="lead">{post.data.subtitle}</p>}
+      </header>
+
+      <div class="prose dropcap">
+        <Content />
+      </div>
+
+      {(prev || next) && (
+        <nav class="post-nav" aria-label="文章翻页">
+          <div class="prev">
+            {prev && (
+              <a href={`/posts/${prev.id}`}>
+                <span class="nav-dir">← 上一篇</span>
+                <span class="nav-title">{prev.data.title}</span>
+              </a>
+            )}
+          </div>
+          <div class="next">
+            {next && (
+              <a href={`/posts/${next.id}`}>
+                <span class="nav-dir">下一篇 →</span>
+                <span class="nav-title">{next.data.title}</span>
+              </a>
+            )}
+          </div>
+        </nav>
+      )}
+    </article>
+
+    {tocHeadings.length > 0 && (
+      <aside class="toc-aside" aria-label="文章目录">
+        <div class="toc-title">目录 · TOC</div>
+        <ul class="toc-list">
+          {tocHeadings.map((h) => (
+            <li class={`depth-${h.depth}`}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </div>
+</BaseLayout>

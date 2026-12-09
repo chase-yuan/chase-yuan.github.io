@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const grouped = new Map<number, typeof posts>();
+for (const p of posts) {
+  const year = p.data.date.getFullYear();
+  if (!grouped.has(year)) grouped.set(year, []);
+  grouped.get(year)!.push(p);
+}
+const years = Array.from(grouped.keys()).sort((a, b) => b - a);
+
+function fmtMD(d: Date) {
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${m}.${day}`;
+}
+---
+<BaseLayout title="归档 — chase-yuan" active="archive">
+  <main>
+    <section class="hero">
+      <div class="kicker">TIMELINE · {posts.length} ESSAYS</div>
+      <h1>时间归档</h1>
+      <p>把每一年的思考按时间排开，是对自己最诚实的复利记录。</p>
+    </section>
+
+    {years.map((year) => (
+      <section class="archive-year">
+        <h2>{year}</h2>
+        {grouped.get(year)!.map((post) => (
+          <a class="archive-row" href={`/posts/${post.id}`}>
+            <span class="archive-date">{fmtMD(post.data.date)}</span>
+            <span class="archive-title">{post.data.title}</span>
+            <span class="archive-tag">{post.data.tag}</span>
+          </a>
+        ))}
+      </section>
+    ))}
+  </main>
+</BaseLayout>

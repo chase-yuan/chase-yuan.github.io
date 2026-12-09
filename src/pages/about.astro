@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="关于与联系 — chase-yuan" active="about">
+  <main style="max-width: 660px;">
+    <section class="hero" style="margin-bottom: 40px;">
+      <div class="kicker">ABOUT · CHASE-YUAN</div>
+      <h1>关于我</h1>
+      <p>一个相信长期主义、喜欢把复杂概念拆成大白话的普通实践者。</p>
+    </section>
+
+    <div class="prose">
+      <p>你好，我是 <strong>chase-yuan</strong>。建这个博客的初衷很简单：把平时零散的思考写下来、沉淀下来，既倒逼自己想清楚，也希望借着这些真实的文字，在茫茫互联网里遇到几个能长久交流的同频朋友。</p>
+
+      <h2>我长期关注的几件事</h2>
+      <ul>
+        <li><strong>长期投资与清晰思考</strong>：用概率、机会成本、反身性与仓位管理对抗情绪波动，坚持做经得起两个周期检验的决定。</li>
+        <li><strong>AI 时代的“干中学”</strong>：不沉迷收藏工具清单，而是直接用 AI 解决真实问题——例如亲手搭建英文原版书交互式双语有声书流水线。</li>
+        <li><strong>持续阅读与语言学习</strong>：精读英文原版经典，在高质量信息源里持续更新自己的认知底座。</li>
+      </ul>
+
+      <h2 id="contact">联系与交朋友</h2>
+      <p>如果你读完某篇文章有共鸣，或者有完全相反的观点想拍砖讨论，都非常欢迎直接加我微信聊聊。添加时请顺手备注一句来意或读过的文章，方便我们直接进入有意思的话题。</p>
+    </div>
+
+    <section class="contact-card">
+      <h3>联系方式</h3>
+      <p>微信号是最快找到我的方式；开源项目与工具代码都放在 GitHub。</p>
+      <div class="contact-actions">
+        <button type="button" class="btn-copy" data-copy-wechat="lifeaka7">复制微信号：lifeaka7</button>
+        <a class="btn-link" href="https://github.com/chase-yuan" target="_blank" rel="noopener noreferrer">GitHub @chase-yuan</a>
+        <a class="btn-link" href="/rss.xml">RSS 订阅</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

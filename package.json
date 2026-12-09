@@ -1,0 +1,15 @@
+{
+  "name": "chase-yuan-blog",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync": "bash ./sync_from_obsidian.sh",
+    "dev": "bash ./sync_from_obsidian.sh && astro dev",
+    "build": "bash ./sync_from_obsidian.sh && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.18",
+    "astro": "^6.1.3"
+  }
+}
