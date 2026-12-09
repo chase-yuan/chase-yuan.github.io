@@ -25,14 +25,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>如果某篇笔记刚好对你有一点参考，或者有不同的想法想讨论，直接找我就行。</p>
     </div>
 
-    <section class="contact-card">
-      <h3>联系方式</h3>
-      <p>微信号和开源代码放在下面。</p>
-      <div class="contact-actions">
-        <button type="button" class="btn-copy" data-copy-wechat="lifeaka7">复制微信号：lifeaka7</button>
-        <a class="btn-link" href="https://github.com/chase-yuan" target="_blank" rel="noopener noreferrer">GitHub @chase-yuan</a>
-        <a class="btn-link" href="/rss.xml">RSS 订阅</a>
+    <div class="wechat-bar">
+      <div class="wechat-info">
+        <span class="wechat-label">WECHAT</span>
+        <span class="wechat-id">lifeaka7</span>
       </div>
-    </section>
+      <button type="button" class="wechat-copy" data-copy-wechat="lifeaka7">复制微信号</button>
+    </div>
   </main>
 </BaseLayout>

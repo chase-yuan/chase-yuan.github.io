@@ -423,62 +423,53 @@ nav.site-nav a:hover {
   border-radius: 4px;
 }
 
-/* Contact / WeChat Card */
-.contact-card {
-  margin-top: 56px;
-  padding: 26px 28px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 2.5px solid var(--accent);
-}
-
-.contact-card h3 {
-  font-size: 17px;
-  margin-bottom: 8px;
-}
-
-.contact-card p {
-  font-family: var(--sans);
-  font-size: 14px;
-  color: var(--ink-soft);
-  line-height: 1.75;
-  margin-bottom: 16px;
-}
-
-.contact-actions {
+/* Minimal Editorial WeChat Line */
+.wechat-bar {
+  margin-top: 28px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.btn-copy, .btn-link {
+.wechat-info {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.wechat-label {
   font-family: var(--mono);
-  font-size: 12.5px;
-  padding: 7px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.15s;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
 }
 
-.btn-copy {
-  background: var(--ink);
-  color: var(--bg);
-  border: 1px solid var(--ink);
-}
-
-.btn-copy:hover { opacity: 0.88; }
-
-.btn-link {
-  background: transparent;
+.wechat-id {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   color: var(--ink);
-  border: 1px solid var(--rule-strong);
 }
 
-.btn-link:hover { border-color: var(--accent); color: var(--accent); }
+.wechat-copy {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--accent);
+  padding: 0 0 2px 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.wechat-copy:hover { opacity: 0.72; }
 
 /* Prev / Next */
 .post-nav {
