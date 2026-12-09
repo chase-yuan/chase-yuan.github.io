@@ -22,33 +22,41 @@ function fmtDate(d: Date) {
       <p>关于阅读、决策、长期投资与自我迭代的个人笔记。</p>
     </section>
 
-    <div class="filter-bar" role="tablist" aria-label="文章分类筛选">
-      {tags.map((tag, idx) => (
-        <button
-          type="button"
-          class={`filter-pill ${idx === 0 ? 'active' : ''}`}
-          data-filter={tag}
-        >
-          {tag}
-        </button>
-      ))}
-    </div>
+    {allPosts.length > 0 ? (
+      <>
+        <div class="filter-bar" role="tablist" aria-label="文章分类筛选">
+          {tags.map((tag, idx) => (
+            <button
+              type="button"
+              class={`filter-pill ${idx === 0 ? 'active' : ''}`}
+              data-filter={tag}
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
 
-    <section id="post-list">
-      {allPosts.map((post) => (
-        <a class="post-row" href={`/posts/${post.id}`} data-tag={post.data.tag}>
-          <div class="post-meta">
-            <span class="post-date">{fmtDate(post.data.date)}</span>
-            <span class="post-tag">{post.data.tag}</span>
-          </div>
-          <div class="post-main">
-            <h2>{post.data.title}</h2>
-            {post.data.subtitle && <p class="post-sub">{post.data.subtitle}</p>}
-            {post.data.excerpt && <p class="post-excerpt">{post.data.excerpt}</p>}
-          </div>
-        </a>
-      ))}
-    </section>
+        <section id="post-list">
+          {allPosts.map((post) => (
+            <a class="post-row" href={`/posts/${post.id}`} data-tag={post.data.tag}>
+              <div class="post-meta">
+                <span class="post-date">{fmtDate(post.data.date)}</span>
+                <span class="post-tag">{post.data.tag}</span>
+              </div>
+              <div class="post-main">
+                <h2>{post.data.title}</h2>
+                {post.data.subtitle && <p class="post-sub">{post.data.subtitle}</p>}
+                {post.data.excerpt && <p class="post-excerpt">{post.data.excerpt}</p>}
+              </div>
+            </a>
+          ))}
+        </section>
+      </>
+    ) : (
+      <section style="padding: 40px 0; border-top: 1px solid var(--rule); color: var(--ink-faint); font-size: 15px;">
+        暂无文章。
+      </section>
+    )}
   </main>
 
   <script is:inline>

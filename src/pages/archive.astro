@@ -27,7 +27,7 @@ function fmtMD(d: Date) {
       <p>把每一年的思考按时间排开，是对自己最诚实的复利记录。</p>
     </section>
 
-    {years.map((year) => (
+    {years.length > 0 ? years.map((year) => (
       <section class="archive-year">
         <h2>{year}</h2>
         {grouped.get(year)!.map((post) => (
@@ -38,6 +38,10 @@ function fmtMD(d: Date) {
           </a>
         ))}
       </section>
-    ))}
+    )) : (
+      <section style="padding: 40px 0; border-top: 1px solid var(--rule); color: var(--ink-faint); font-size: 15px;">
+        暂无文章。
+      </section>
+    )}
   </main>
 </BaseLayout>
