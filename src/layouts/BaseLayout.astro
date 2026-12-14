@@ -5,16 +5,18 @@ interface Props {
   title: string;
   description?: string;
   active?: 'home' | 'archive' | 'about';
+  lang?: 'zh' | 'en';
 }
 
 const {
   title,
   description = 'chase-yuan — 长期投资、AI 实践、原版书精读与清晰思考。',
   active = 'home',
+  lang = 'zh',
 } = Astro.props;
 ---
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang={lang === 'en' ? 'en' : 'zh-CN'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />

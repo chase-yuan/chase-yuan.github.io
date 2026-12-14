@@ -1,6 +1,8 @@
 ---
 title: 宁可继续泡在英文环境中，也不想立刻死磕雅思
 date: 2026-12-14
+lang: zh
+translationKey: 2026-12-14-english-immersion-over-ielts
 tag: 英语学习
 excerpt: 与其急于求成、把英语学习变成高强度的意志力消耗战，不如继续靠兴趣沉浸在英文环境里，通过持续使用慢慢打下坚实的基础。
 draft: false

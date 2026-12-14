@@ -2,7 +2,7 @@ import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 
 export async function GET(context) {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'zh'))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   return rss({

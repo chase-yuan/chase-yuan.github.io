@@ -6,19 +6,29 @@ export async function getStaticPaths() {
   const posts = (await getCollection('blog', ({ data }) => !data.draft))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-  return posts.map((post, idx) => ({
-    params: { id: post.id },
-    props: {
-      post,
-      prev: posts[idx + 1] ?? null,
-      next: posts[idx - 1] ?? null,
-    },
-  }));
+  return posts.map((post) => {
+    const sameLangPosts = posts.filter((p) => p.data.lang === post.data.lang);
+    const sameIdx = sameLangPosts.findIndex((p) => p.id === post.id);
+    const paired = post.data.translationKey
+      ? posts.find((p) => p.id !== post.id && p.data.translationKey === post.data.translationKey) ?? null
+      : null;
+
+    return {
+      params: { id: post.id },
+      props: {
+        post,
+        prev: sameLangPosts[sameIdx + 1] ?? null,
+        next: sameLangPosts[sameIdx - 1] ?? null,
+        paired,
+      },
+    };
+  });
 }
 
-const { post, prev, next } = Astro.props;
+const { post, prev, next, paired } = Astro.props;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const isEn = post.data.lang === 'en';
 
 function fmtDate(d: Date) {
   const y = d.getFullYear();
@@ -27,16 +37,28 @@ function fmtDate(d: Date) {
   return `${y}.${m}.${day}`;
 }
 
-const words = (post.body ?? '').replace(/\s+/g, '').length;
-const readMin = Math.max(1, Math.round(words / 350));
+const bodyText = post.body ?? '';
+const readMin = isEn
+  ? Math.max(1, Math.round(bodyText.trim().split(/\s+/).filter(Boolean).length / 200))
+  : Math.max(1, Math.round(bodyText.replace(/\s+/g, '').length / 350));
+const readLabel = isEn ? `${readMin} min read` : `约 ${readMin} 分钟阅读`;
 ---
-<BaseLayout title={`${post.data.title} — chase-yuan`} description={post.data.excerpt ?? post.data.subtitle} active="home">
-  <a class="back-link" href="/">← 返回全部文章</a>
+<BaseLayout title={`${post.data.title} — chase-yuan`} description={post.data.excerpt ?? post.data.subtitle} active="home" lang={post.data.lang}>
+  <div class="article-topbar">
+    <a class="back-link" href={isEn ? '/?lang=en' : '/?lang=zh'}>
+      {isEn ? '← All Posts' : '← 返回全部文章'}
+    </a>
+    {paired && (
+      <a class="lang-link" href={`/posts/${paired.id}`}>
+        {paired.data.lang === 'en' ? 'Read in English →' : '阅读中文版 →'}
+      </a>
+    )}
+  </div>
 
   <div class="article-layout">
     <article>
       <header class="article-header">
-        <div class="kicker">{fmtDate(post.data.date)} · {post.data.tag} · 约 {readMin} 分钟阅读</div>
+        <div class="kicker">{fmtDate(post.data.date)} · {post.data.tag} · {readLabel}</div>
         <h1>{post.data.title}</h1>
         {post.data.subtitle && <p class="lead">{post.data.subtitle}</p>}
       </header>
@@ -46,11 +68,11 @@ const readMin = Math.max(1, Math.round(words / 350));
       </div>
 
       {(prev || next) && (
-        <nav class="post-nav" aria-label="文章翻页">
+        <nav class="post-nav" aria-label={isEn ? 'Post navigation' : '文章翻页'}>
           <div class="prev">
             {prev && (
               <a href={`/posts/${prev.id}`}>
-                <span class="nav-dir">← 上一篇</span>
+                <span class="nav-dir">{isEn ? '← Previous' : '← 上一篇'}</span>
                 <span class="nav-title">{prev.data.title}</span>
               </a>
             )}
@@ -58,7 +80,7 @@ const readMin = Math.max(1, Math.round(words / 350));
           <div class="next">
             {next && (
               <a href={`/posts/${next.id}`}>
-                <span class="nav-dir">下一篇 →</span>
+                <span class="nav-dir">{isEn ? 'Next →' : '下一篇 →'}</span>
                 <span class="nav-title">{next.data.title}</span>
               </a>
             )}
@@ -68,8 +90,8 @@ const readMin = Math.max(1, Math.round(words / 350));
     </article>
 
     {tocHeadings.length > 0 && (
-      <aside class="toc-aside" aria-label="文章目录">
-        <div class="toc-title">目录 · TOC</div>
+      <aside class="toc-aside" aria-label={isEn ? 'Table of contents' : '文章目录'}>
+        <div class="toc-title">{isEn ? 'Contents' : '目录 · TOC'}</div>
         <ul class="toc-list">
           {tocHeadings.map((h) => (
             <li class={`depth-${h.depth}`}>

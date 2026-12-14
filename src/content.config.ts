@@ -7,6 +7,8 @@ const blog = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(),
     date: z.coerce.date(),
+    lang: z.enum(['zh', 'en']).default('zh'),
+    translationKey: z.string().optional(),
     tag: z.string().default('随笔'),
     excerpt: z.string().optional(),
     draft: z.boolean().default(false),

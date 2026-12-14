@@ -22,26 +22,72 @@ function fmtMD(d: Date) {
 <BaseLayout title="归档 — chase-yuan" active="archive">
   <main>
     <section class="hero">
-      <div class="kicker">TIMELINE · {posts.length} ESSAYS</div>
+      <div class="kicker">TIMELINE · {posts.filter((p) => p.data.lang === 'zh').length} ZH · {posts.filter((p) => p.data.lang === 'en').length} EN</div>
       <h1>时间归档</h1>
       <p>把每一年的思考按时间排开，是对自己最诚实的复利记录。</p>
     </section>
 
-    {years.length > 0 ? years.map((year) => (
-      <section class="archive-year">
-        <h2>{year}</h2>
-        {grouped.get(year)!.map((post) => (
-          <a class="archive-row" href={`/posts/${post.id}`}>
-            <span class="archive-date">{fmtMD(post.data.date)}</span>
-            <span class="archive-title">{post.data.title}</span>
-            <span class="archive-tag">{post.data.tag}</span>
-          </a>
+    {years.length > 0 ? (
+      <>
+        <div class="filter-bar" role="group" aria-label="Language">
+          <button type="button" class="filter-pill archive-lang-pill active" data-set-lang="zh">中文</button>
+          <button type="button" class="filter-pill archive-lang-pill" data-set-lang="en">EN</button>
+        </div>
+
+        {years.map((year) => (
+          <section class="archive-year">
+            <h2>{year}</h2>
+            {grouped.get(year)!.map((post) => (
+              <a
+                class="archive-row"
+                href={`/posts/${post.id}`}
+                data-lang={post.data.lang}
+                style={post.data.lang === 'zh' ? '' : 'display:none'}
+              >
+                <span class="archive-date">{fmtMD(post.data.date)}</span>
+                <span class="archive-title">{post.data.title}</span>
+                <span class="archive-tag">{post.data.tag}</span>
+              </a>
+            ))}
+          </section>
         ))}
-      </section>
-    )) : (
+      </>
+    ) : (
       <section style="padding: 40px 0; border-top: 1px solid var(--rule); color: var(--ink-faint); font-size: 15px;">
         暂无文章。
       </section>
     )}
   </main>
+
+  <script is:inline>
+    const langPills = document.querySelectorAll('.archive-lang-pill');
+    const yearSections = document.querySelectorAll('.archive-year');
+    let currentLang = localStorage.getItem('blog-lang') || 'zh';
+
+    function renderArchive() {
+      langPills.forEach((p) => {
+        p.classList.toggle('active', p.getAttribute('data-set-lang') === currentLang);
+      });
+      yearSections.forEach((sec) => {
+        const rows = sec.querySelectorAll('.archive-row');
+        let visibleCount = 0;
+        rows.forEach((row) => {
+          const show = row.getAttribute('data-lang') === currentLang;
+          row.style.display = show ? 'grid' : 'none';
+          if (show) visibleCount++;
+        });
+        sec.style.display = visibleCount > 0 ? '' : 'none';
+      });
+    }
+
+    langPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        currentLang = pill.getAttribute('data-set-lang') || 'zh';
+        localStorage.setItem('blog-lang', currentLang);
+        renderArchive();
+      });
+    });
+
+    renderArchive();
+  </script>
 </BaseLayout>
