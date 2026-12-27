@@ -12,7 +12,7 @@ Today I read a novel by Gao Xiaosheng called *Li Shunda Builds a House*. Set in 
 
 Society moves forward in the end. No matter how tough things feel right now, life for ordinary people today is still better than it was a few decades ago.
 
-It feels like the economy has been going downhill ever since the pandemic started. Right now, online, whether in China or abroad, young people are having a hard time, and everyone is talking about the economic downturn.
+The economy has been going downhill ever since the pandemic started. Right now, online, whether in China or abroad, young people are having a hard time, and everyone is talking about the economic downturn.
 
 The rise of AI has made a lot of people anxious—anxious about being replaced by AI. That anxiety has its place; a healthy amount of it pushes you to improve. But becoming pessimistic about the future because of it does nothing good for your own growth. Technology exists to raise efficiency and solve society's pain points. Especially now, with equal access to information and education, there will be more and more talent in the future, and better solutions to the problems society faces.
 
