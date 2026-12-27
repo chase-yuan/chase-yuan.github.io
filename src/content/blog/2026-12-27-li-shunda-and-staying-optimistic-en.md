@@ -8,7 +8,7 @@ excerpt: "From Gao Xiaosheng's Li Shunda Builds a House to today's economic gloo
 draft: false
 ---
 
-Today I read a novel by Gao Xiaosheng called *Li Shunda Builds a House*. Set in the 1940s and 1950s, it tells the story of a peasant whose family member freezes to death. From then on, his life's ambition is to build a three-room house. He scrapes by, works himself to the bone, and lives in a thatched hut. After finally saving enough money to buy bricks, the bricks are requisitioned by the commune, and he ends up living in a pigsty. His life is full of hardship and challenges. After endless twists and turns, it takes him more than 30 years to finally get the house built.
+Today I read a novel by Gao Xiaosheng called *Li Shunda Builds a House*. Set in the 1940s and 1950s, it tells the story of a peasant who has no house to live in and loses a family member to the freezing cold. From then on, his life's ambition is to build a three-room house. He scrapes by, works himself to the bone, and lives in a thatched hut. After finally saving enough money to buy bricks, the bricks are requisitioned by the commune, and he ends up living in a pigsty. His life is full of hardship and challenges. After endless twists and turns, it takes him more than 30 years to finally get the house built.
 
 Society moves forward in the end. No matter how tough things feel right now, life for ordinary people today is still better than it was a few decades ago.
 
