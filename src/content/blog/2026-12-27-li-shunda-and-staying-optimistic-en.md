@@ -17,5 +17,3 @@ It feels like the economy has been going downhill ever since the pandemic starte
 The rise of AI has made a lot of people anxious—anxious about being replaced by AI. That anxiety has its place; a healthy amount of it pushes you to improve. But becoming pessimistic about the future because of it does nothing good for your own growth. Technology exists to raise efficiency and solve society's pain points. Especially now, with equal access to information and education, there will be more and more talent in the future, and better solutions to the problems society faces.
 
 When most people are pessimistic, I should stay optimistic. That helps me a great deal with my own mindset for investing. Economic development will inevitably run into all kinds of setbacks along the way. But technological progress never goes backward, and the world is bound to keep getting better.
-
-There are some English books I just can't understand—stuff on economics, statistics, and politics too. I spent a good chunk of today reading them and didn't feel like I absorbed much. Today I also kept studying physics for over two hours, and spent another hour or so studying work-related material.
