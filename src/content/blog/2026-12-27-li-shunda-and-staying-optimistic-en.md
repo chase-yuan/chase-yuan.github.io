@@ -8,7 +8,7 @@ excerpt: "From Gao Xiaosheng's Li Shunda Builds a House to today's economic gloo
 draft: false
 ---
 
-Today I read a novel by Gao Xiaosheng called *Li Shunda Builds a House*. Set in the 1940s and 1950s, it tells the story of a peasant who has no house to live in and loses a family member to the freezing cold. From then on, his life's ambition is to build a three-room house. He scrapes by, works himself to the bone, and lives in a thatched hut. After finally saving enough money to buy bricks, the bricks are requisitioned by the commune, and he ends up living in a pigsty. His life is full of hardship and challenges. After endless twists and turns, it takes him more than 30 years to finally get the house built.
+Today I read a novel by Gao Xiaosheng called *Li Shunda Builds a House*. Set in the 1940s and 1950s, it tells the story of a peasant who has no house to live in and loses a family member to the freezing cold. From then on, his life's ambition is to build a three-room house. He scrapes by, works himself to the bone, and lives in a thatched hut. After finally saving enough money to buy bricks, the bricks are requisitioned by the commune, and he ends up living in a pigsty. In the end, it takes him more than 30 years to get the house built—a journey full of hardship, challenges, and twists and turns. All those years, running himself ragged for just that one thing.
 
 Society moves forward in the end. No matter how tough things feel right now, life for ordinary people today is still better than it was a few decades ago.
 
@@ -17,3 +17,5 @@ It feels like the economy has been going downhill ever since the pandemic starte
 The rise of AI has made a lot of people anxious—anxious about being replaced by AI. That anxiety has its place; a healthy amount of it pushes you to improve. But becoming pessimistic about the future because of it does nothing good for your own growth. Technology exists to raise efficiency and solve society's pain points. Especially now, with equal access to information and education, there will be more and more talent in the future, and better solutions to the problems society faces.
 
 When most people are pessimistic, I should stay optimistic. That helps me a great deal with my own mindset for investing. Economic development will inevitably run into all kinds of setbacks along the way. But technological progress never goes backward, and the world is bound to keep getting better.
+
+There are some English books I just can't understand—stuff on economics, statistics, and politics too. I spent a good chunk of today reading them and didn't feel like I absorbed much. Today I also kept studying physics for over two hours, and spent another hour or so studying work-related material.
